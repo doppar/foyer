@@ -5,6 +5,7 @@ namespace Doppar\Foyer\Tests\Feature;
 use Doppar\Foyer\Stack;
 use Doppar\Foyer\Support\Scaffold;
 use Doppar\Foyer\Tests\Support\TestApp;
+use Phaseolies\Launchers\PackageManifest;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -75,6 +76,22 @@ class InstallTest extends TestCase
         $this->assertStringContainsString('FOYER_VERIFY_EMAIL = true', $env);
         $this->assertSame($stack->usesInertia(), is_file($this->app->path . '/package.json'));
         $this->assertSame($stack->usesInertia(), is_file($this->app->path . '/vite.config.js'));
+    }
+
+    public function test_a_discovered_launcher_is_not_listed(): void
+    {
+        if (!class_exists(PackageManifest::class)) {
+            $this->markTestSkipped('This version of the framework has no package discovery.');
+        }
+
+        $this->app->write('vendor/composer/installed.json', (string) json_encode(['packages' => [
+            ['name' => 'doppar/ripple', 'extra' => ['doppar' => ['launchers' => [Stack::Ripple->launcher()]]]],
+        ]]));
+        $config = $this->app->read('runtime/config/app.php');
+
+        $this->assertSame(0, $this->app->pool('auth:install', 'ripple', '--no-interaction')->getExitCode());
+        $this->assertSame($config, $this->app->read('runtime/config/app.php'));
+        $this->assertStringContainsString('/login', $this->app->pool('route:list')->getOutput());
     }
 
     public function test_installing_again_changes_nothing(): void
