@@ -336,7 +336,7 @@ class InstallCommand extends Command
 
         $this->line('<fg=cyan>Try it</>    : <fg=white>php pool server:start</>, then open <fg=white>/register</>');
         $this->line('<fg=cyan>Settings</>  : <fg=white>runtime/config/foyer.php</>');
-        $this->line('<fg=cyan>Email</>     : <fg=white>set MAIL_* in env.toml. While APP_ENV is local, links that cannot be sent are written to the log.</>');
+        $this->line('<fg=cyan>Email</>     : <fg=white>set MAIL_* in env.toml, and APP_URL to the address of the application, with its port. While APP_ENV is local, links that cannot be sent are written to the log.</>');
     }
 
     /**
