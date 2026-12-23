@@ -8,6 +8,7 @@ use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
 use Phaseolies\Support\Facades\Auth;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class VerifyEmailController extends Controller
 {
@@ -17,6 +18,7 @@ class VerifyEmailController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/verify-email', name: 'verification.notice', middleware: ['auth', 'foyer'])]
     public function show(Request $request): Response
     {
         return EmailVerification::isPending(Auth::user())
@@ -31,6 +33,7 @@ class VerifyEmailController extends Controller
      * @param EmailVerification $verification
      * @return Response
      */
+    #[Route('/verify-email', name: 'verification.send', methods: ['POST'], middleware: ['auth', 'foyer'])]
     public function store(Request $request, EmailVerification $verification): Response
     {
         $verification->resend(Auth::user());

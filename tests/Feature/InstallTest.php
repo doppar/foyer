@@ -35,6 +35,7 @@ class InstallTest extends TestCase
     #[DataProvider('stacks')]
     public function test_a_new_application_works_right_after_the_installation(Stack $stack): void
     {
+        $webRoutes = $this->app->read('runtime/routes/web.php');
         $install = $this->app->pool('auth:install', $stack->value, '--no-interaction');
 
         $this->assertSame(0, $install->getExitCode(), $install->getOutput());
@@ -42,6 +43,8 @@ class InstallTest extends TestCase
         foreach (new Scaffold($stack)->files() as $path => $contents) {
             $this->assertSame($contents, $this->app->read($path), $path);
         }
+
+        $this->assertSame($webRoutes, $this->app->read('runtime/routes/web.php'));
 
         $migrate = $this->app->pool('migrate');
         $this->assertStringContainsString('4 migrations executed', $migrate->getOutput());
@@ -109,6 +112,17 @@ class InstallTest extends TestCase
 
         $this->assertSame(1, $refused->getExitCode());
         $this->assertStringContainsString('/login', $refused->getOutput());
+        $this->assertSame($before, $this->app->snapshot());
+    }
+
+    public function test_a_login_page_in_a_controller_is_left_alone(): void
+    {
+        $this->app->write('src/Http/Controllers/SignInController.php', "<?php\n\nnamespace App\\Http\\Controllers;\n\nuse Phaseolies\\Support\\Router\\Attributes\\Route;\n\nclass SignInController extends Controller\n{\n    #[Route('/login')]\n    public function show(): string\n    {\n        return 'mine';\n    }\n}\n");
+        $before = $this->app->snapshot();
+
+        $refused = $this->app->pool('auth:install', 'ripple', '--no-interaction');
+
+        $this->assertSame(1, $refused->getExitCode());
         $this->assertSame($before, $this->app->snapshot());
     }
 

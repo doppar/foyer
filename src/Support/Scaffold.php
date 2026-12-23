@@ -42,7 +42,6 @@ class Scaffold
         return [
             ...$files,
             ...$this->tree('inertia/src', 'src'),
-            ...$this->tree('inertia/runtime', 'runtime'),
             ...$this->tree('inertia/templates', 'templates'),
             ...$this->tree('inertia/client/shared', $client),
             ...$this->tree('inertia/client/' . $this->stack->value, $client),

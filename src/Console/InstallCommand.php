@@ -137,7 +137,7 @@ class InstallCommand extends Command
             return false;
         }
 
-        if (!is_file(base_path('runtime/routes/foyer.php')) && $this->hasLoginPage()) {
+        if (!is_file(base_path('runtime/config/foyer.php')) && $this->hasLoginPage()) {
             $this->displayError('Nothing was changed, because the application already has a page at /login.');
             $this->line('Remove its routes, or run the command with --force and remove them afterwards.');
 
@@ -238,11 +238,6 @@ class InstallCommand extends Command
             'src/Models/User.php',
             Patcher::userModel(...),
             'Use the trait App\Models\Concerns\HasAccount in src/Models/User.php.',
-        );
-        $this->patch(
-            'runtime/routes/web.php',
-            Patcher::routes(...),
-            "Add require __DIR__ . '/foyer.php'; to runtime/routes/web.php.",
         );
 
         $env = static function (string $contents) use ($verifyEmail): string {

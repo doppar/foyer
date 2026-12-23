@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class LoginController extends Controller
 {
@@ -16,6 +17,7 @@ class LoginController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/login', name: 'login', middleware: ['guest', 'foyer'])]
     public function create(Request $request): Response
     {
         return Inertia::render('auth/login', ['status' => $request->session()->pull('status')]);
@@ -28,6 +30,7 @@ class LoginController extends Controller
      * @param Login $login
      * @return Response
      */
+    #[Route('/login', name: 'login.store', methods: ['POST'], middleware: ['guest', 'foyer'])]
     public function store(Request $request, Login $login): Response
     {
         return redirect($login->attempt($request->all()));

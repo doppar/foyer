@@ -10,6 +10,7 @@ use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
 use Phaseolies\Support\Facades\Auth;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class SecurityController extends Controller
 {
@@ -18,6 +19,7 @@ class SecurityController extends Controller
      *
      * @return Response
      */
+    #[Route('/security', name: 'security', middleware: ['verified', 'auth', 'foyer'])]
     public function edit(): Response
     {
         $user = Auth::user();
@@ -37,6 +39,7 @@ class SecurityController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/security/password', name: 'security.password', methods: ['PUT'], middleware: ['verified', 'auth', 'foyer'])]
     public function updatePassword(Request $request): Response
     {
         (new Account(Auth::user()))->updatePassword($request->all());
@@ -50,6 +53,7 @@ class SecurityController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/security/sessions', name: 'security.sessions', methods: ['DELETE'], middleware: ['verified', 'auth', 'foyer'])]
     public function destroyOtherSessions(Request $request): Response
     {
         (new Account(Auth::user()))->logoutOtherDevices($request->input('password'));
@@ -63,6 +67,7 @@ class SecurityController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/security/two-factor', name: 'security.two-factor', methods: ['POST'], middleware: ['verified', 'auth', 'foyer'])]
     public function startTwoFactor(Request $request): Response
     {
         (new TwoFactorSetup(Auth::user()))->start($request->input('password'));
@@ -75,6 +80,7 @@ class SecurityController extends Controller
      *
      * @return Response
      */
+    #[Route('/security/two-factor/setup', name: 'security.two-factor.cancel', methods: ['DELETE'], middleware: ['verified', 'auth', 'foyer'])]
     public function cancelTwoFactor(): Response
     {
         (new TwoFactorSetup(Auth::user()))->cancel();
@@ -88,6 +94,7 @@ class SecurityController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/security/two-factor/confirm', name: 'security.two-factor.confirm', methods: ['POST'], middleware: ['verified', 'auth', 'foyer'])]
     public function confirmTwoFactor(Request $request): Response
     {
         (new TwoFactorSetup(Auth::user()))->confirm($request->input('code'));
@@ -101,6 +108,7 @@ class SecurityController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/security/two-factor', name: 'security.two-factor.destroy', methods: ['DELETE'], middleware: ['verified', 'auth', 'foyer'])]
     public function disableTwoFactor(Request $request): Response
     {
         (new TwoFactorSetup(Auth::user()))->disable($request->input('password'));
@@ -114,6 +122,7 @@ class SecurityController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/security/recovery-codes', name: 'security.recovery-codes', methods: ['POST'], middleware: ['verified', 'auth', 'foyer'])]
     public function replaceRecoveryCodes(Request $request): Response
     {
         (new TwoFactorSetup(Auth::user()))->replaceRecoveryCodes($request->input('password'));
@@ -126,6 +135,7 @@ class SecurityController extends Controller
      *
      * @return Response
      */
+    #[Route('/security/recovery-codes', name: 'security.recovery-codes.hide', methods: ['DELETE'], middleware: ['verified', 'auth', 'foyer'])]
     public function hideRecoveryCodes(): Response
     {
         (new TwoFactorSetup(Auth::user()))->hideRecoveryCodes();

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Response;
 use Phaseolies\Support\Facades\Auth;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class DashboardController extends Controller
 {
@@ -15,6 +16,7 @@ class DashboardController extends Controller
      *
      * @return Response
      */
+    #[Route('/dashboard', name: 'dashboard', middleware: ['verified', 'auth', 'foyer'])]
     public function __invoke(): Response
     {
         $user = Auth::user();

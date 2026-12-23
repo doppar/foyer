@@ -52,15 +52,6 @@ class PatcherTest extends TestCase
         $this->assertNull(Patcher::guestRedirect("return redirect('/elsewhere');"));
     }
 
-    public function test_the_routes_are_loaded_once(): void
-    {
-        $patched = Patcher::routes("<?php\n\nRoute::get('/', fn () => 1);\n");
-
-        $this->assertStringEndsWith("\n\nrequire __DIR__ . '/foyer.php';\n", (string) $patched);
-        $this->assertSame($patched, Patcher::routes((string) $patched));
-        $this->assertNull(Patcher::routes("<?php ?>\n<p>text</p>"));
-    }
-
     public function test_a_setting_stays_above_the_first_table(): void
     {
         $this->assertSame("A = 1\n\nB = \"\$1\"\n\n[table]\nB = 2\n", Patcher::env("A = 1\n\n[table]\nB = 2\n", 'B', '"$1"'));

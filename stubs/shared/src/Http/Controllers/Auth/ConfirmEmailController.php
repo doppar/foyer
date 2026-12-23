@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
 use Phaseolies\Support\Facades\Auth;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class ConfirmEmailController extends Controller
 {
@@ -20,6 +21,7 @@ class ConfirmEmailController extends Controller
      * @param string $signature
      * @return Response
      */
+    #[Route('/verify-email/{user}/{expires}/{signature}', name: 'verification.verify')]
     public function __invoke(Request $request, EmailVerification $verification, string $user, string $expires, string $signature): Response
     {
         $confirmed = $verification->verify($user, (int) $expires, $signature);

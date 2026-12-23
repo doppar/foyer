@@ -8,6 +8,7 @@ use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
 use Phaseolies\Support\Facades\Auth;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class ProfileController extends Controller
 {
@@ -16,6 +17,7 @@ class ProfileController extends Controller
      *
      * @return Response
      */
+    #[Route('/profile', name: 'profile', middleware: ['verified', 'auth', 'foyer'])]
     public function edit(): Response
     {
         return Inertia::render('account/profile');
@@ -27,6 +29,7 @@ class ProfileController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/profile', name: 'profile.update', methods: ['PUT'], middleware: ['verified', 'auth', 'foyer'])]
     public function update(Request $request): Response
     {
         (new Account(Auth::user()))->updateProfile($request->all());

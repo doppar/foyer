@@ -97,23 +97,6 @@ class Patcher
     }
 
     /**
-     * Load the routes of Foyer from the web routes.
-     *
-     * @param string $contents
-     * @return string|null
-     */
-    public static function routes(string $contents): ?string
-    {
-        if (str_contains($contents, '/foyer.php')) {
-            return $contents;
-        }
-
-        return str_starts_with(ltrim($contents), '<?php') && !str_contains($contents, '?>')
-            ? rtrim($contents) . "\n\nrequire __DIR__ . '/foyer.php';\n"
-            : null;
-    }
-
-    /**
      * Set a value in env.toml, above any table.
      *
      * @param string $contents

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class PasswordResetController extends Controller
 {
@@ -16,6 +17,7 @@ class PasswordResetController extends Controller
      * @param Request $request
      * @return Response
      */
+    #[Route('/forgot-password', name: 'password.request', middleware: ['guest', 'foyer'])]
     public function create(Request $request): Response
     {
         return Inertia::render('auth/forgot-password', ['status' => $request->session()->pull('status')]);
@@ -28,6 +30,7 @@ class PasswordResetController extends Controller
      * @param PasswordReset $reset
      * @return Response
      */
+    #[Route('/forgot-password', name: 'password.email', methods: ['POST'], middleware: ['guest', 'foyer'])]
     public function store(Request $request, PasswordReset $reset): Response
     {
         $request->session()->flash('status', $reset->request($request->all()));
@@ -42,6 +45,7 @@ class PasswordResetController extends Controller
      * @param string $token
      * @return Response
      */
+    #[Route('/reset-password/{token}', name: 'password.reset', middleware: ['foyer'])]
     public function edit(Request $request, string $token): Response
     {
         return Inertia::render('auth/reset-password', ['token' => $token, 'email' => (string) $request->input('email')]);
@@ -54,6 +58,7 @@ class PasswordResetController extends Controller
      * @param PasswordReset $reset
      * @return Response
      */
+    #[Route('/reset-password', name: 'password.update', methods: ['POST'], middleware: ['foyer'])]
     public function update(Request $request, PasswordReset $reset): Response
     {
         $reset->complete($request->all());

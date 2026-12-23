@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Doppar\InertiaBridge\Facades\Inertia;
 use Phaseolies\Http\Request;
 use Phaseolies\Http\Response;
+use Phaseolies\Support\Router\Attributes\Route;
 
 class RegisterController extends Controller
 {
@@ -15,6 +16,7 @@ class RegisterController extends Controller
      *
      * @return Response
      */
+    #[Route('/register', name: 'register', middleware: ['guest', 'foyer'])]
     public function create(): Response
     {
         abort_if(!Registration::isOpen(), 404);
@@ -29,6 +31,7 @@ class RegisterController extends Controller
      * @param Registration $registration
      * @return Response
      */
+    #[Route('/register', name: 'register.store', methods: ['POST'], middleware: ['guest', 'foyer'])]
     public function store(Request $request, Registration $registration): Response
     {
         return redirect($registration->register($request->all()));
