@@ -8,6 +8,7 @@ use Doppar\Foyer\Support\Patcher;
 use Doppar\Foyer\Support\Scaffold;
 use Phaseolies\Console\Schedule\Command;
 use Phaseolies\Console\Support\InteractsWithFrontendScaffoldState;
+use Phaseolies\Launchers\PackageManifest;
 use Phaseolies\Middleware\AuthenticateSession;
 use Phaseolies\Support\Router;
 use ReflectionProperty;
@@ -213,11 +214,14 @@ class InstallCommand extends Command
      */
     private function connect(Stack $stack, ?bool $verifyEmail): void
     {
-        $this->patch(
-            'runtime/config/app.php',
-            fn (string $contents): ?string => Patcher::launcher($contents, $stack->launcher()),
-            "Add \\{$stack->launcher()}::class to the \"launchers\" in runtime/config/app.php.",
-        );
+        if (!$this->discovers($stack->launcher())) {
+            $this->patch(
+                'runtime/config/app.php',
+                fn (string $contents): ?string => Patcher::launcher($contents, $stack->launcher()),
+                "Add \\{$stack->launcher()}::class to the \"launchers\" in runtime/config/app.php.",
+            );
+        }
+
         $this->patch(
             'src/Http/Gateway.php',
             fn (string $contents): ?string => Patcher::webMiddleware($contents, AuthenticateSession::class),
@@ -253,6 +257,18 @@ class InstallCommand extends Command
         if (is_file(base_path('env.toml.example'))) {
             $this->patch('env.toml.example', $env, '');
         }
+    }
+
+    /**
+     * Determine if the framework loads a launcher without it being listed.
+     *
+     * @param string $launcher
+     * @return bool
+     */
+    private function discovers(string $launcher): bool
+    {
+        // Package discovery is newer than the oldest framework version Foyer supports.
+        return class_exists(PackageManifest::class) && (new PackageManifest(base_path()))->discovers($launcher);
     }
 
     /**
