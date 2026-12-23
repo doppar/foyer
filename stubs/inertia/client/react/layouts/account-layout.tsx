@@ -15,10 +15,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
                 <aside className="fy-sidebar" aria-label="Sidebar">
                     <div className="fy-sidebar__header">
                         <button type="button" className="fy-site" popoverTarget="account-menu" aria-label="Account menu">
-                            <span className="fy-logo" aria-hidden="true">
-                                {site.name.charAt(0).toUpperCase()}
-                            </span>
-                            <span className="fy-site__name">{site.name}</span>
+                            <img src={site.logo} alt={site.name} className="fy-logo" />
                             <Icon name="caret-up-down" size={15} />
                         </button>
                     </div>

@@ -18,8 +18,7 @@ const year = new Date().getFullYear();
         <aside class="fy-sidebar" aria-label="Sidebar">
             <div class="fy-sidebar__header">
                 <button type="button" class="fy-site" popovertarget="account-menu" aria-label="Account menu">
-                    <span class="fy-logo" aria-hidden="true">{{ site.name.charAt(0).toUpperCase() }}</span>
-                    <span class="fy-site__name">{{ site.name }}</span>
+                    <img :src="site.logo" :alt="site.name" class="fy-logo">
                     <Icon name="caret-up-down" :size="15" />
                 </button>
             </div>

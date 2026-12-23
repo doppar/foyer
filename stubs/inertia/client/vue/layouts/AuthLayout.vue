@@ -8,8 +8,8 @@ const page = usePage<SharedProps>();
 <template>
     <main class="fy-auth">
         <div class="fy-auth__inner">
-            <a href="/" class="fy-auth__logo" :aria-label="page.props.site.name">
-                <span class="fy-logo" aria-hidden="true">{{ page.props.site.name.charAt(0).toUpperCase() }}</span>
+            <a href="/" class="fy-auth__logo">
+                <img :src="page.props.site.logo" :alt="page.props.site.name" class="fy-logo">
             </a>
             <slot />
         </div>

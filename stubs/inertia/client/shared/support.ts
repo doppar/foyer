@@ -22,7 +22,7 @@ export type NavigationGroup = {
 
 /** What the server shares with every page, see HandleFoyerRequests. */
 export type SharedProps = {
-    site: { name: string; registration: boolean };
+    site: { name: string; logo: string; registration: boolean };
     auth: { user: User | null };
     navigation: NavigationGroup[];
 };

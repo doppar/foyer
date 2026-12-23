@@ -51,6 +51,7 @@ class HandleFoyerRequests extends Middleware
             ...parent::share($request),
             'site' => [
                 'name' => (string) config('app.name'),
+                'logo' => (string) config('foyer.logo'),
                 'registration' => Registration::isOpen(),
             ],
             'auth' => fn (): array => ['user' => $this->user()],

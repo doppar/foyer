@@ -8,10 +8,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     return (
         <main className="fy-auth">
             <div className="fy-auth__inner">
-                <a href="/" className="fy-auth__logo" aria-label={site.name}>
-                    <span className="fy-logo" aria-hidden="true">
-                        {site.name.charAt(0).toUpperCase()}
-                    </span>
+                <a href="/" className="fy-auth__logo">
+                    <img src={site.logo} alt={site.name} className="fy-logo" />
                 </a>
                 {children}
             </div>

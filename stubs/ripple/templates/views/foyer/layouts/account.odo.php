@@ -15,8 +15,7 @@
         <aside class="fy-sidebar" aria-label="Sidebar">
             <div class="fy-sidebar__header">
                 <button type="button" class="fy-site" popovertarget="account-menu" aria-label="Account menu">
-                    <span class="fy-logo" aria-hidden="true">[[ mb_strtoupper(mb_substr($site, 0, 1)) ]]</span>
-                    <span class="fy-site__name">[[ $site ]]</span>
+                    <img src="[[ config('foyer.logo') ]]" alt="[[ $site ]]" class="fy-logo">
                     [[! \App\Support\Icon::svg('caret-up-down', 15) !]]
                 </button>
             </div>
