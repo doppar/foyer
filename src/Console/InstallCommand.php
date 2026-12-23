@@ -267,7 +267,6 @@ class InstallCommand extends Command
      */
     private function discovers(string $launcher): bool
     {
-        // Package discovery is newer than the oldest framework version Foyer supports.
         return class_exists(PackageManifest::class) && (new PackageManifest(base_path()))->discovers($launcher);
     }
 
